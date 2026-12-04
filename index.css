@@ -611,6 +611,8 @@ body[data-theme="dark"] .header-cta:hover { background: var(--bone); color: var(
 @media (max-width: 600px) {
   .feature-grid { grid-template-columns: 1fr; }
 }
+/* An odd card out takes the whole row instead of leaving a hole. */
+.feature:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .feature {
   background: var(--paper);
   padding: clamp(1.5rem, 3vw, 2.25rem);

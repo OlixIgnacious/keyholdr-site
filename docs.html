@@ -86,6 +86,7 @@
         <a href="#architecture">Architecture</a>
         <a href="#install">Install</a>
         <a href="#notes">Scratch notes</a>
+        <a href="#holidays">Holiday themes</a>
         <a href="#shortcuts">Shortcuts</a>
         <a href="#cli">CLI reference</a>
         <a href="#env-vars">Env var naming</a>
@@ -263,6 +264,44 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc</code></pre>
             Keychain or Touch ID, so keep secrets in <strong>Keys</strong>.
             Notes are also not included in vault export.
           </p>
+        </section>
+
+        <!-- ============ Holiday themes ============ -->
+        <section class="docs-section" id="holidays">
+          <h2>Holiday themes</h2>
+          <p>
+            From version 1.8.0, Keyholdr dresses up around a holiday: colors and
+            decorations in the menu bar app, and matching accents in the
+            <a href="#cli">terminal UI</a> and inline picker. Christmas
+            (1–30 December) and New Year (31 December to 2 January) show
+            everywhere. The others follow the <strong>Region</strong> set in
+            System Settings. Keyholdr never reads your location.
+          </p>
+          <div class="docs-table-wrap">
+            <table class="docs-table">
+              <thead>
+                <tr><th>Region</th><th>Holidays</th><th><code>KEYHOLDR_THEME</code> value</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Everywhere</td><td>Christmas, New Year</td><td><code>christmas</code>, <code>newYear</code></td></tr>
+                <tr><td>India</td><td>Makar Sankranti, Republic Day, Holi, Independence Day, Ganesh Chaturthi, Dussehra, Diwali</td><td><code>sankranti</code>, <code>republicDay</code>, <code>holi</code>, <code>indiaIndependenceDay</code>, <code>ganeshChaturthi</code>, <code>dussehra</code>, <code>diwali</code></td></tr>
+                <tr><td>China, Hong Kong, Macao, Taiwan, Singapore, Malaysia</td><td>Lunar New Year</td><td><code>lunarNewYear</code></td></tr>
+                <tr><td>United States</td><td>Independence Day, Thanksgiving, Halloween</td><td><code>independenceDay</code>, <code>thanksgiving</code>, <code>halloween</code></td></tr>
+                <tr><td>Canada, United Kingdom, Ireland</td><td>Halloween</td><td><code>halloween</code></td></tr>
+                <tr><td>Japan</td><td>Cherry blossom season</td><td><code>cherryBlossom</code></td></tr>
+                <tr><td>Germany</td><td>Oktoberfest</td><td><code>oktoberfest</code></td></tr>
+                <tr><td>France</td><td>Bastille Day</td><td><code>bastilleDay</code></td></tr>
+                <tr><td>Spain</td><td>Three Kings</td><td><code>threeKings</code></td></tr>
+                <tr><td>Mexico</td><td>Three Kings, Day of the Dead</td><td><code>threeKings</code>, <code>dayOfTheDead</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Choose in the app.</strong> Under <strong>⋯ → Holiday Theme</strong>, follow the calendar, keep any one theme on, or turn themes off. The terminal follows the same choice.</li>
+            <li><strong>Override in the terminal.</strong> <code>KEYHOLDR_THEME=classic</code> keeps the usual colors; a value from the table previews that theme on any date. <code>NO_COLOR</code> turns all color off.</li>
+            <li><strong>Motion.</strong> Falling snow, confetti and fireworks stop when Reduce Motion is on.</li>
+            <li><strong>App Store build.</strong> It uses colors and drawn decorations, without the emoji pictures of the Homebrew and direct downloads.</li>
+          </ul>
         </section>
 
         <!-- ============ Shortcuts ============ -->
