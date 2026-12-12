@@ -6,7 +6,14 @@
     <atom:link href="https://keyholdr.dev/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Practical guides to storing, loading and rotating API keys on a Mac.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 24 Nov 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>How to let AI coding agents use your API keys without seeing them</title>
+      <link>https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/</link>
+      <guid isPermaLink="true">https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/</guid>
+      <pubDate>Sat, 12 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Agents read your .env files and every command's output into the conversation. How to keep keys out of an agent's context while it still runs your code.</description>
+    </item>
     <item>
       <title>Mac API key managers compared (2026): Keyholdr, Fidelius, EnvVault, 1Password CLI and more</title>
       <link>https://keyholdr.dev/blog/mac-api-key-managers-compared/</link>

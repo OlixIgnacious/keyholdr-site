@@ -20,7 +20,7 @@
   </url>
   <url>
     <loc>https://keyholdr.dev/blog/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -33,6 +33,12 @@
   <url>
     <loc>https://keyholdr.dev/blog/mac-api-key-managers-compared/</loc>
     <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

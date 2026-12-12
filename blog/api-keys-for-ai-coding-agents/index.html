@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>How to let AI coding agents use your API keys without seeing them | Keyholdr</title>
+  <meta name="description" content="AI coding agents read your .env files and every command's output, and all of it goes into the conversation. How to keep API keys out of an agent's context while it still runs your code.">
+  <meta name="author" content="Ashwini Sharma">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/">
+  <link rel="alternate" type="application/rss+xml" title="Keyholdr blog" href="https://keyholdr.dev/blog/feed.xml">
+  <meta name="theme-color" content="#f4f3ef">
+
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="icon" type="image/png" sizes="48x48" href="../../favicon-48.png">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../blog.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Keyholdr">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/">
+  <meta property="og:title" content="How to let AI coding agents use your API keys without seeing them">
+  <meta property="og:description" content="Agents read your .env files and every command's output into the conversation. How to keep API keys out of an agent's context while it still runs your code.">
+  <meta property="og:image" content="https://keyholdr.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Keyholdr: a native API key manager in the macOS menu bar.">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta property="article:author" content="Ashwini Sharma">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to let AI coding agents use your API keys without seeing them">
+  <meta name="twitter:description" content="Agents read your .env files and every command's output into the conversation. How to keep API keys out of an agent's context while it still runs your code.">
+  <meta name="twitter:image" content="https://keyholdr.dev/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "How to let AI coding agents use your API keys without seeing them",
+        "description": "AI coding agents read your .env files and every command's output, and all of it goes into the conversation. How to keep API keys out of an agent's context while it still runs your code.",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "author": { "@type": "Person", "name": "Ashwini Sharma", "url": "https://medium.com/@ashwini.sharma0807" },
+        "publisher": { "@type": "Organization", "name": "Olix Studios", "logo": { "@type": "ImageObject", "url": "https://keyholdr.dev/apple-touch-icon.png" } },
+        "image": "https://keyholdr.dev/og-image.png",
+        "mainEntityOfPage": "https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Keyholdr", "item": "https://keyholdr.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://keyholdr.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "API keys for AI coding agents", "item": "https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../../">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="9" r="4.25"/>
+        <path d="M12 12l7.5 7.5M16.5 16.5l2-2M19 19l2-2"/>
+      </svg>
+      <span>Keyholdr</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../../docs.html">Docs</a>
+      <a href="../" aria-current="page">Blog</a>
+      <a href="../../support.html">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <p class="eyebrow"><a href="../">Blog</a> · AI agents</p>
+      <h1>How to let AI coding agents use your API keys without seeing them</h1>
+      <p class="lede">A coding agent that runs your tests needs the same API keys you do. But everything an agent reads, whether a file, a command's output or a message from you, becomes part of the conversation that goes to the model. Here is how to give an agent working keys while their values stay out of that conversation.</p>
+      <p class="byline">Ashwini Sharma · <time datetime="2026-12-12">12 December 2026</time> · 6 min read</p>
+
+      <div class="answer">
+        <p><strong>Short answer:</strong> the agent should know a key's <strong>name</strong>, never its <strong>value</strong>. Keep keys in the macOS Keychain instead of a <code>.env</code> file the agent can open, and have the agent wrap commands in <code>keyholdr run</code>. The key then goes straight into that one process's environment, after a Touch ID prompt on your Mac, and never passes through the chat.</p>
+      </div>
+
+      <h2>Why agents change the picture</h2>
+      <p>With a plain editor, a key in <code>.env</code> sits on your disk and stays there. A coding agent works differently: it explores the project by reading files and running commands, and what it reads is sent to the model provider as part of the conversation. Depending on the tool and your settings, that conversation may also be saved to disk, kept in the provider's logs, or folded into a summary when the context gets long. A key that has entered the context has left your Mac.</p>
+      <p>Keys get into an agent's context in three ways:</p>
+      <ul>
+        <li><strong>You paste one in.</strong> "Here's my Stripe test key, can you get the webhook working?" is the fastest fix and the worst one: the key is now in the transcript.</li>
+        <li><strong>The agent reads a file that holds one.</strong> Agents open <code>.env</code>, <code>config.json</code> and <code>docker-compose.yml</code> to work out how a project runs. That's reasonable behaviour, and it means any key in those files gets read along with everything else.</li>
+        <li><strong>A command prints one.</strong> <code>printenv</code> while debugging, a verbose HTTP log that echoes the <code>Authorization</code> header, an error message that includes the request config. The agent sees the output of every command it runs.</li>
+      </ul>
+
+      <h2>Step 1: take keys out of the files the agent reads</h2>
+      <p>Move each key into the Keychain and leave only the names behind. With Keyholdr, the value is typed into a hidden prompt, so it never appears in your shell history either:</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="add">Copy</button>
+        <pre><code id="add"><span class="c"># One per key; the secret is read from a hidden prompt.</span>
+keyholdr add openai
+keyholdr add stripe --label test</code></pre>
+      </div>
+
+      <p>Then delete <code>.env</code> (rotate any key that was ever committed) and keep a <code>.env.example</code> that lists names with no values. The agent can read that file freely: it learns which variables the project expects without learning a single secret.</p>
+      <p>If you have to keep a <code>.env</code> around for now, most agents let you put files off-limits. In Claude Code, for example, a deny rule in <code>.claude/settings.json</code> stops the agent's file reads:</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="deny">Copy</button>
+        <pre><code id="deny">{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}</code></pre>
+      </div>
+
+      <p>Treat that as a seatbelt, not a lock. A file-read rule doesn't necessarily stop a shell command like <code>cat .env</code>, and the file is still plain text on disk for every other program on your Mac. Moving the key out is the actual fix.</p>
+
+      <h2>Step 2: let the agent run commands with keys injected</h2>
+      <p><code>keyholdr run</code> reads the keys you name from the Keychain, puts them in the environment of the one command after <code>--</code>, and runs it. The agent sees the command and its output, but never the key:</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="run">Copy</button>
+        <pre><code id="run">keyholdr run -e OPENAI_API_KEY=openai -e STRIPE_SECRET_KEY=stripe/test -- npm test</code></pre>
+      </div>
+
+      <p>The easiest way to make an agent do this every time is to make it the normal way to run the project. Put the wrapper in your scripts, and the agent just runs <code>npm run dev</code> like anyone else would:</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="pkg">Copy</button>
+        <pre><code id="pkg"><span class="c">// package.json</span>
+"scripts": {
+  "dev":  "keyholdr run -e OPENAI_API_KEY=openai -e STRIPE_SECRET_KEY=stripe/test -- next dev",
+  "test": "keyholdr run -e OPENAI_API_KEY=openai -e STRIPE_SECRET_KEY=stripe/test -- vitest run"
+}</code></pre>
+      </div>
+
+      <p>Then tell the agent the rules in the instructions file it reads at the start of every session (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, or your tool's equivalent):</p>
+
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="rules">Copy</button>
+        <pre><code id="rules">## Secrets
+API keys live in Keyholdr, not in .env. `keyholdr list` shows their names.
+Use `npm run dev` / `npm test`, or wrap a command yourself:
+  keyholdr run -e OPENAI_API_KEY=openai -- &lt;command&gt;
+Never run `keyholdr get` or `keyholdr env`, never print environment
+variables, and never log request headers.</code></pre>
+      </div>
+
+      <p><code>keyholdr list</code> is safe to hand an agent: it prints platforms, labels, tags and ages straight from the metadata file, without touching the Keychain or asking for Touch ID. It's how the agent finds out that a <code>stripe/test</code> key exists without ever seeing what's in it.</p>
+
+      <h2>Read the Touch ID prompt before you touch the sensor</h2>
+      <p>Every <code>keyholdr run</code> asks for Touch ID on your Mac before it reads a key, and the prompt says what the command wants. For the command above it reads <em>inject secrets for openai, stripe</em>. That's what you should expect while an agent runs your tests.</p>
+      <p>If the prompt instead reads <em>read the secret for openai</em>, something ran <code>keyholdr get</code>, which prints the key to its output, and the agent would see it. Decline it, and look at what the agent was trying to do. The prompt is your last chance to say no, so don't approve it out of habit.</p>
+      <p>The first time the terminal reads a particular key, macOS may also ask for your login password to let the command into that Keychain item. Choose <strong>Always Allow</strong>; it asks once per key.</p>
+
+      <h2>A trap: loading keys into the agent's shell</h2>
+      <p><code>eval "$(keyholdr env openai)"</code> is handy in your own terminal: it loads the keys into the current shell session and nowhere else. Don't do it in the terminal you start an agent from. Every command the agent runs inherits that shell's environment, so every key you loaded would reach every process, and one <code>env</code> would print them all into the conversation. With <code>run</code>, each command gets only the keys it names.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>How the key gets there</th><th>Ends up in the chat</th><th>Reaches every command</th><th>Asks you first</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Pasted into the chat</td><td>Yes, always</td><td>Whenever the agent types it</td><td>No</td></tr>
+            <tr><td><code>.env</code> in the project</td><td>Whenever the agent opens it</td><td>Any process that reads the file</td><td>No</td></tr>
+            <tr><td><code>keyholdr env</code> before starting the agent</td><td>If a command prints the environment</td><td>Yes</td><td>Once, at load time</td></tr>
+            <tr><td><code>keyholdr run</code> per command</td><td>Only if the program prints it</td><td>Only the command that names it</td><td>Touch ID on every run</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>When an agent really needs the value</h2>
+      <p>Sometimes the task is the key itself, like setting a secret in a hosting dashboard through an API. For that, the docs have an <a href="../../docs.html#mcp">MCP bridge</a> that gives Claude Desktop or Claude Code a <code>get_secret</code> tool backed by your vault, still behind Touch ID. Be clear about the trade-off: whatever <code>get_secret</code> returns is in the conversation, exactly as if you'd pasted it. Use it for the occasional task that needs the value, and use <code>run</code> for everything that only needs a program to have the key.</p>
+
+      <h2>What this doesn't cover</h2>
+      <ul>
+        <li><strong>What the program does with the key.</strong> Touch ID controls whether a command gets the key, not what it does with it afterwards. <code>keyholdr run -e K=openai -- printenv K</code> produces the same prompt as a real test run. Read the command an agent asks to run before you approve it.</li>
+        <li><strong>Agents that run in the cloud.</strong> Keyholdr is local: no account, no sync, no server. An agent running on someone else's machine can't reach your Keychain, which is the point. Give a cloud agent scoped, short-lived keys through that platform's own secrets settings instead.</li>
+        <li><strong>Headless sessions.</strong> Over SSH there's no one at the Mac to show a Touch ID prompt to, so the command fails. It never skips the check.</li>
+      </ul>
+
+      <h2>Checklist</h2>
+      <ol>
+        <li><strong>Move every key out of <code>.env</code></strong> and into the Keychain, and keep a <code>.env.example</code> with names only.</li>
+        <li><strong>Rotate anything that was ever in a file an agent could read</strong>, or that you pasted into a chat.</li>
+        <li><strong>Wrap your dev and test scripts in <code>keyholdr run</code></strong>, so the normal way to run the project is also the safe one.</li>
+        <li><strong>Write the rules into your agent instructions file</strong>: use the scripts, never <code>get</code> or <code>env</code>, never print environment variables.</li>
+        <li><strong>Read each Touch ID prompt.</strong> <em>Inject secrets for …</em> is expected. <em>Read the secret for …</em> during an agent session means stop.</li>
+      </ol>
+
+      <div class="cta">
+        <p><strong>Try Keyholdr.</strong> A native API key vault in your menu bar and terminal, with Touch ID on every read. The <code>keyholdr</code> terminal command comes with the Homebrew and direct-download builds.</p>
+        <div class="cta-links">
+          <a class="button primary" href="../../docs.html#install">Install with Homebrew</a>
+          <a class="button" href="https://apps.apple.com/in/app/keyholdr/id6789253781?mt=12" target="_blank" rel="noopener">Mac App Store</a>
+        </div>
+      </div>
+
+      <p style="margin-top:2rem">New to keeping keys in the Keychain? Start with <a href="../where-to-store-api-keys-on-a-mac/">Where to store API keys on a Mac (and why .env files leak)</a>, or see how Keyholdr compares in <a href="../mac-api-key-managers-compared/">Mac API key managers compared</a>.</p>
+    </article>
+
+    <footer>
+      <span>© 2026 Ashwini Sharma (Olix Studios)</span>
+      <nav aria-label="Site">
+        <a href="../../">Home</a>
+        <a href="../">Blog</a>
+        <a href="../feed.xml">RSS</a>
+        <a href="../../privacy.html">Privacy</a>
+      </nav>
+    </footer>
+  </main>
+
+  <script src="../blog.js"></script>
+</body>
+</html>

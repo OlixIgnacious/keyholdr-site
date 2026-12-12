@@ -4,3 +4,4 @@ https://keyholdr.dev/support.html
 https://keyholdr.dev/blog/
 https://keyholdr.dev/blog/where-to-store-api-keys-on-a-mac/
 https://keyholdr.dev/blog/mac-api-key-managers-compared/
+https://keyholdr.dev/blog/api-keys-for-ai-coding-agents/
