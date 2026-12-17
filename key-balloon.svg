@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 10 450 970" width="450" height="970">
+  <style>
+    /* A balloon lifting a key. The balloon stays put; the key swings from its knot
+       as a pendulum, three waves of different speeds so it never visibly repeats. */
+    .s1{animation:sw1 .6s cubic-bezier(.37,0,.63,1) infinite alternate}
+    .s2{animation:sw2 1s cubic-bezier(.37,0,.63,1) infinite alternate}
+    .s3{animation:sw3 1.7s cubic-bezier(.37,0,.63,1) infinite alternate}
+    @keyframes sw1{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+    @keyframes sw2{from{transform:rotate(4deg)}to{transform:rotate(-5deg)}}
+    @keyframes sw3{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+    @media (prefers-reduced-motion:reduce){.s1,.s2,.s3{animation:none}}
+  </style>
+  <defs>
+    <radialGradient id="b" cx="0.36" cy="0.30" r="0.85">
+      <stop offset="0" stop-color="#ABAAA8"/><stop offset="1" stop-color="#92918E"/>
+    </radialGradient>
+  </defs>
+  <g transform="translate(246 433)"><g class="s1"><g class="s2"><g class="s3"><g transform="translate(-246 -433)">
+    <path d="M202 424L238.7 518.4M289.5 424L262.5 515.5" stroke="#121212" stroke-width="7" stroke-dasharray="15 9" fill="none"/>
+    <g transform="rotate(-7 250 512)" fill="#121212">
+      <path fill-rule="evenodd" d="M133 601a110 110 0 1 0 220 0a110 110 0 1 0 -220 0ZM151 601a92 92 0 1 0 184 0a92 92 0 1 0 -184 0ZM161 601a82 82 0 1 0 164 0a82 82 0 1 0 -164 0ZM213 572a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z"/>
+      <path d="M186 690L186 727.5L205 730L205 756L226 766L226 788.5L196 807.5L196 820L220 834L220 854L204 862.5L204 871L219 881L219 897.5L195 912.5L195 930L256 959L259 735L275 736L272 965L292 940L295 690Z"/>
+    </g>
+  </g></g></g></g></g>
+  <circle cx="243" cy="228" r="205" fill="url(#b)"/>
+</svg>
